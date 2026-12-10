@@ -189,3 +189,27 @@ Matrix matrix_multiply(Matrix *a, Matrix *b)
 
     return result;
 }
+
+//Matrix-Vector multiplication
+
+void matrix_vector_multiply(Matrix *matrix, const float *vector, float *result)
+{
+    if (matrix == NULL || matrix->data == NULL ||
+        vector == NULL || result == NULL) {
+        return;
+    }
+
+    for (int i = 0; i < matrix->rows; i++) {
+
+        float sum = 0.0f;
+
+        for (int j = 0; j < matrix->cols; j++) {
+
+            sum += matrix->data[i * matrix->cols + j]
+                   * vector[j];
+
+        }
+
+        result[i] = sum;
+    }
+}
